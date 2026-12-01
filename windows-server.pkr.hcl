@@ -189,6 +189,8 @@ source "qemu" "server-2025-standard-eval" {
   output_directory = "${var.output_dir}/windows-server-2025-standard-eval"
   qemuargs         = [
     ["-m", "${var.windows_memory}M"], ["-smp", var.windows_cpus],
+    # Server 2025 (24H2 kernel) needs SSE4.2/POPCNT (x86-64-v2); QEMU's default qemu64 CPU lacks them and Setup reboot-loops
+    ["-cpu", "host"],
     ["-drive", "file=${var.windows_iso_2025_eval},media=cdrom,index=2"],
     ["-drive", "file=${var.windows_virtio_driver},media=cdrom,index=3"], [
       "-drive",
