@@ -78,13 +78,15 @@ Once all the requirements are installed you may build a template.
 ```
 
 ### Microsoft Windows
-A script is supplied to download the evaluation versions of Windows Server and the VirtIO drivers. This will allow you to build the evaluation versions.
+A script is supplied to download the Windows Server 2025 evaluation ISO and the VirtIO drivers (0.1.302, which includes native Server 2025 drivers). This will allow you to build the 2025 evaluation version.
+
+If you already have an older `source/virtio-win.iso`, delete it before running the script so the newer drivers are downloaded.
 
 ```shell
 sh windows-sources.sh
 ```
 
-If you would like to build from retail media, you will need to supply the ISO images.
+If you would like to build from retail media, or the 2019/2022 evaluation versions, you will need to supply the ISO images.
 
 #### Server 2019
 
@@ -98,6 +100,12 @@ If you would like to build from retail media, you will need to supply the ISO im
 ```shell
 ./packer build -only=qemu.server-2022-standard windows-server.pkr.hcl
 ./packer build -only=qemu.server-2022-standard-eval windows-server.pkr.hcl
+```
+
+#### Server 2025
+
+```shell
+./packer build -only=qemu.server-2025-standard-eval windows-server.pkr.hcl
 ```
 
 ## Useful Windows Commands
